@@ -1,0 +1,39 @@
+# Secrets — never commit
+.env
+*.key
+*_token*
+*credentials*
+
+# Runtime / local state
+jarvis_memory.json
+jarvis_reminders.json
+jarvis_chat.json
+jarvis_updates.json
+jarvis_active_project.json
+jarvis_build.json
+jarvis_selffix.json
+jarvis_error.log
+jarvis_last_consolidate.txt
+jarvis_*.flag
+Jarvis Logs/
+
+# Backups / self-fix artifacts
+*.bak*
+*.selffix_bak
+jarvis.py.selffix_bak
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Obsidian vault content (personal notes live outside repo by default)
+Documents/
