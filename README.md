@@ -2,7 +2,7 @@
 
 Voice-driven personal AI assistant for Windows — always listening, routes commands to Claude, speaks through Cartesia Sonic, remembers context, controls your PC, email, music, and Telegram.
 
-Built by [Bassam Kitana](https://github.com/Bassamo2007) as a real daily-driver assistant, not a demo chatbot.
+Built by [Bassam Kitana](https://github.com/BasKitana) as a real daily-driver assistant, not a demo chatbot.
 
 ## Features
 
@@ -25,7 +25,7 @@ Built by [Bassam Kitana](https://github.com/Bassamo2007) as a real daily-driver 
 ## Quick start
 
 ```powershell
-git clone https://github.com/Bassamo2007/jarvis.git
+git clone https://github.com/BasKitana/jarvis.git
 cd jarvis
 python -m pip install -r requirements.txt
 ```
