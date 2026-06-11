@@ -109,7 +109,7 @@ def rank_facts(query, facts, k=25):
 # 3. STT keyword boosting (Deepgram nova-2 `keywords`)
 # ---------------------------------------------------------------------------
 KEYTERMS = [
-    "Jarvis", "Bassam", "Engineer Bassam", "BasKitana", "Kitana", "Mayar", "Zaina",
+    "Jarvis", "Bassam", "Engineer Bassam", "BasKitana", "Kitana",
     "Spotify", "YouTube", "Obsidian", "Telegram", "Claude", "Cursor", "Deepgram",
     "Stripe", "Gmail", "VS Code", "Wispr",
 ]

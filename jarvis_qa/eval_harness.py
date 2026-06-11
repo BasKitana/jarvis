@@ -73,7 +73,7 @@ ROUTE_MODEL_CASES = [
     ("how was your day", FAST),
     ("play despacito", FAST),
     ("what time is it", FAST),
-    ("remind me to call mom", FAST),
+    ("remind me to call back", FAST),
     ("explain how tcp handshakes work", STRONG),
     ("debug this traceback for me", STRONG),
     ("compare postgres and mongodb for my app", STRONG),
@@ -88,7 +88,7 @@ MEMORY_FACTS = [
     "Bassam's company BasKitana builds websites and AI agents.",
     "Bassam is learning Python, moving from Bronze to Silver tier.",
     "Bassam prefers Cursor over Claude for coding.",
-    "Bassam's email address is Bassamo2007@gmail.com.",
+    "Bassam's email address is bassam@example.com.",
 ]
 MEMORY_CASES = [
     ("when is my prayer reminder", "prayer time"),

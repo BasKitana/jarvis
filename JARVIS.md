@@ -95,7 +95,7 @@ in your `Documents\Coding` folder to do the work autonomously. Jarvis is the ope
 
 ---
 
-## Phone (Telegram — @JARVIS_forkitanabot)
+## Phone (Telegram)
 
 Text only (no voice notes). Everything above + "screenshot" (both monitors), "system status",
 "/brief". Reminders are delivered here, even hours late or after a restart.

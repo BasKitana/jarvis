@@ -2868,7 +2868,7 @@ def auto_remember(user_text, reply):
                         "nothing worth saving. Do NOT save: transient actions ('opened X', 'played a song'), "
                         "negations or non-facts ('not doing X', 'doesn't want Y'), one-off questions, moods, "
                         "or anything vague. Reply with ONLY a clean third-person fact under 15 words "
-                        "(e.g. 'Bassam's sister is Zaina', 'Bassam has an exam next Tuesday'), or EXACTLY NONE."),
+                        "(e.g. 'Bassam has an exam next Tuesday', 'Bassam prefers dark mode'), or EXACTLY NONE."),
                 messages=[{"role": "user", "content": f"Bassam said: {user_text}\nJarvis replied: {reply}"}]
             )
             fact = r.content[0].text.strip()
@@ -3168,7 +3168,7 @@ def think_stream(user_input, allow_split=True):
         pending_action["action"] = None
         return "Cancelled, Engineer Bassam."
 
-    # MULTI-INTENT — "open youtube and play music", "reply to mom and close the tab".
+    # MULTI-INTENT — "open youtube and play music", "reply to them and close the tab".
     # Only splits when EVERY part is independently an action command, so normal chat
     # ("salt and pepper", "I went out and ate") is never broken apart. If a clause needs
     # confirmation (an email draft), stop there and keep it pending.
@@ -3396,7 +3396,7 @@ def think_stream(user_input, allow_split=True):
     is_reply = ("repl" in t or "respond" in t) and any(w in t for w in ["email", "that", "him", "her", "them", "back", " to "])
     send_cues = ["send", "write", "compose", "shoot", "draft", "fire off", "type up", "send off"]
     has_send_cue = any(c in t for c in send_cues) or "myself" in t or "to me" in t
-    # "email" used as a verb: "email my professor", "email mayar" — but NOT when "email"
+    # "email" used as a verb: "email my professor", "email alice" — but NOT when "email"
     # is a NOUN ("email from school", "the email about X") or addressed to Claude.
     email_as_verb = bool(re.search(r"\bemail\s+(?!me\b|is\b|address|inbox|from\b|about\b|in\b|came\b)[a-z@]", t))
     # "email from/about X" reads like a NOUN reference — but a send cue ("send an email about X")
@@ -3497,7 +3497,7 @@ def think_stream(user_input, allow_split=True):
                 system=("Engineer Bassam EXPLICITLY asked you to remember something — so capture it "
                         "unless he literally gave no content. Rewrite it as ONE short clean line in "
                         "third person about Bassam (e.g. 'Bassam has an exam next Tuesday', "
-                        "'Bassam's sister is Zaina'). No preamble. Reply EXACTLY NONE only if there is "
+                        "'Bassam prefers morning meetings'). No preamble. Reply EXACTLY NONE only if there is "
                         "no actual thing to remember (e.g. he just said 'remember')."),
                 messages=[{"role": "user", "content": user_input}]
             )
@@ -3704,7 +3704,7 @@ def _stage_email(instruction, to, subj_prefix=None):
             f"Say 'send it' to send, or 'cancel', Engineer Bassam.")
 
 def handle_email_send(user_input, t):
-    # save a contact: "mayar's email is x@y.com" / "save mayar email x@y.com"
+    # save a contact: "alice's email is x@y.com" / "save alice email x@y.com"
     m = re.search(r"([a-z]+)('s)?\s+email\s+(is\s+)?([\w.\-]+@[\w.\-]+)", t)
     if m:
         memory.setdefault("contacts", {})[m.group(1).lower()] = m.group(4)
