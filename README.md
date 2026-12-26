@@ -4,6 +4,17 @@ Voice-driven personal AI assistant for Windows — always listening, routes comm
 
 Built by [Bassam Kitana](https://github.com/BasKitana) as a real daily-driver assistant, not a demo chatbot.
 
+## Local-first roadmap
+
+The next iteration of Jarvis is a planned open-source Windows assistant designed for everyday work. The goal is to talk to it in Arabic, English, or a mix of both, ask about the active window, and have it carry out tasks across apps with your approval for sensitive actions.
+
+- **Voice** supports streaming conversation and lets you interrupt while Jarvis is speaking.
+- **Desktop control** uses screenshots and accessibility data to understand your screen, discover apps, and verify actions.
+- **Personal memory** retrieves relevant preferences, projects, and corrections across sessions. You can inspect, edit, or delete what Jarvis remembers.
+- **Local inference** targets consumer GPUs with roughly 8 GB of VRAM, with CPU fallback where practical. The design requires no webcam or paid AI APIs.
+
+The setup below describes the current release, which uses cloud services for transcription, inference, and speech.
+
 ## Features
 
 - **Voice core** — Deepgram STT, Cartesia TTS, barge-in, mic ducking
